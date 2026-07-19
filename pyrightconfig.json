@@ -1,0 +1,10 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "expense-service",
+      "venvPath": "expense-service",
+      "venv": "venv",
+      "extraPaths": ["expense-service"]
+    }
+  ]
+}

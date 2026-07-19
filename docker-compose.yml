@@ -1,0 +1,105 @@
+services:
+
+  # ── Postgres for expense-service ──────────────────────────────────────────
+  postgres-expense:
+    image: postgres:16
+    container_name: postgres-expense
+    environment:
+      POSTGRES_USER: jeel
+      POSTGRES_PASSWORD: jeel
+      POSTGRES_DB: expense_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_expense_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jeel -d expense_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  expense-service:
+    build: ./expense-service
+    image: expense-service:latest
+    container_name: expense-service
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql://jeel:jeel@postgres-expense:5432/expense_db
+    volumes:
+      - ./expense-service:/app
+    command: uvicorn index:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      postgres-expense:
+        condition: service_healthy
+
+  # ── Postgres for user-service ─────────────────────────────────────────────
+  postgres-user:
+    image: postgres:16
+    container_name: postgres-user
+    environment:
+      POSTGRES_USER: jeel
+      POSTGRES_PASSWORD: jeel
+      POSTGRES_DB: user_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_user_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jeel -d user_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  user-service:
+    build: ./user-service
+    image: user-service:latest
+    container_name: user-service
+    ports:
+      - "8001:8001"
+    environment:
+      DATABASE_URL: postgresql://jeel:jeel@postgres-user:5432/user_db
+    volumes:
+      - ./user-service:/app
+    command: uvicorn index:app --host 0.0.0.0 --port 8001 --reload
+    depends_on:
+      postgres-user:
+        condition: service_healthy
+
+  # ── Postgres for budget-service ───────────────────────────────────────────
+  postgres-budget:
+    image: postgres:16
+    container_name: postgres-budget
+    environment:
+      POSTGRES_USER: jeel
+      POSTGRES_PASSWORD: jeel
+      POSTGRES_DB: budget_db
+    ports:
+      - "5435:5432"
+    volumes:
+      - postgres_budget_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jeel -d budget_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  budget-service:
+    build: ./budget-service
+    image: budget-service:latest
+    container_name: budget-service
+    ports:
+      - "8002:8002"
+    environment:
+      DATABASE_URL: postgresql://jeel:jeel@postgres-budget:5432/budget_db
+    volumes:
+      - ./budget-service:/app
+    command: uvicorn index:app --host 0.0.0.0 --port 8002 --reload
+    depends_on:
+      postgres-budget:
+        condition: service_healthy
+
+volumes:
+  postgres_expense_data:
+  postgres_user_data:
+  postgres_budget_data:

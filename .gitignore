@@ -1,0 +1,46 @@
+# ── Python ────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+dist/
+build/
+venv/
+.venv/
+*.egg
+
+# ── Environment & Secrets ─────────────────────────────────
+.env
+.env.*
+*.pem
+*.key
+*.crt
+k8s/secrets.yaml
+
+# ── Databases (local dev) ─────────────────────────────────
+*.db
+*.sqlite
+*.sqlite3
+
+# ── AWS CLI (vendored binary — do not commit) ─────────────
+aws/
+awscliv2.zip
+
+# ── IDE / Editor ──────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── OS ────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+
+# ── Docker ────────────────────────────────────────────────
+*.tar
+
+# ── Type checking ─────────────────────────────────────────
+.pyre/
+.mypy_cache/
+.pyright/

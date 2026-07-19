@@ -1,0 +1,10 @@
+{
+  "source_directories": [
+    "expense-service"
+  ],
+  "search_path": [
+    "expense-service/venv/lib/python3.12/site-packages"
+  ],
+  "site_package_search_strategy": "pep561",
+  "python_version": "3.12"
+}
